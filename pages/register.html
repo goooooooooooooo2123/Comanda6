@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Регистрация фермера</h1>
+  <p>Регистрация сохраняется в настоящую локальную базу SQLite. Посмотреть записи можно на странице «База».</p>
+</section>
+<section class="container">
+  <div class="content-block">
+    <form id="registerForm" class="form">
+      <div>
+        <label for="name">Имя или название хозяйства</label>
+        <input id="name" name="name" type="text" placeholder="Например: КФХ Иванов" required>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com" required>
+      </div>
+      <div>
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password" placeholder="Введите пароль" minlength="4" autocomplete="new-password" required>
+      </div>
+      <div>
+        <label for="passwordRepeat">Повтор пароля</label>
+        <input id="passwordRepeat" name="passwordRepeat" type="password" placeholder="Повторите пароль" minlength="4" autocomplete="new-password" required>
+      </div>
+      <div>
+        <label for="region">Регион</label>
+        <input id="region" name="region" type="text" placeholder="Например: Краснодарский край" required>
+      </div>
+      <div>
+        <label for="farmType">Тип хозяйства</label>
+        <select id="farmType" name="farmType" required>
+          <option value="">Выберите вариант</option>
+          <option>Растениеводство</option>
+          <option>Животноводство</option>
+          <option>Птицеводство</option>
+          <option>Пчеловодство</option>
+          <option>Смешанное хозяйство</option>
+        </select>
+      </div>
+      <div>
+        <label for="request">Что нужно</label>
+        <textarea id="request" name="request" placeholder="Напишите, какая помощь нужна: техника, грант, сбыт, консультация..."></textarea>
+      </div>
+      <button class="btn" type="submit">Сохранить регистрацию</button>
+      <button class="btn secondary" id="clearProfile" type="button">Очистить регистрации в базе</button>
+      <div id="formMessage" aria-live="polite"></div>
+    </form>
+  </div>
+  <div class="content-block">
+    <h2>Последние регистрации из базы SQLite</h2>
+    <div id="savedProfile"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

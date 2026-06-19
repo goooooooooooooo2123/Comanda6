@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Помощь — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Помощь фермерам</h1>
+  <p>Здесь фермер выбирает тип поддержки и отправляет заявку. Каждая заявка сохраняется в таблицу <b>help_requests</b> базы SQLite.</p>
+</section>
+<section class="container">
+  <img class="page-image" src="фермерская техника.jpg" alt="Техника в поле">
+
+  <div class="content-block">
+    <h2>Направления поддержки</h2>
+    <ul>
+      <li>Агрономическая консультация: почва, посевы, вредители, урожайность.</li>
+      <li>Техника: ремонт, аренда, подбор оборудования.</li>
+      <li>Документы: заявки на гранты, субсидии, сертификация продукции.</li>
+      <li>Сбыт: поиск покупателей, упаковка, логистика, хранение.</li>
+      <li>Ветеринарная помощь для животноводческих хозяйств.</li>
+    </ul>
+  </div>
+
+  <div class="content-block">
+    <h2>Создать заявку</h2>
+    <form id="helpForm" class="form">
+      <div>
+        <label for="helpName">Имя или хозяйство</label>
+        <input id="helpName" name="name" type="text" placeholder="Например: КФХ Иванов">
+      </div>
+      <div>
+        <label for="helpEmail">Email</label>
+        <input id="helpEmail" name="email" type="email" placeholder="name@example.com">
+      </div>
+      <div>
+        <label for="helpCategory">Категория помощи</label>
+        <select id="helpCategory" name="category" required>
+          <option value="">Выберите категорию</option>
+          <option>Агрономия</option>
+          <option>Техника</option>
+          <option>Документы и гранты</option>
+          <option>Сбыт продукции</option>
+          <option>Ветеринария</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div>
+        <label for="helpDescription">Описание проблемы</label>
+        <textarea id="helpDescription" name="description" placeholder="Опишите, какая помощь нужна" required></textarea>
+      </div>
+      <button class="btn" type="submit">Отправить заявку в базу</button>
+      <div id="helpMessage" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

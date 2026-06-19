@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Войти — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+  <section class="container page-title">
+    <h1>Вход</h1>
+    <p>Введите email и пароль. Для администратора используются данные: <b>111@121</b> / <b>0000</b>.</p>
+  </section>
+
+  <section class="container">
+    <div class="content-block">
+      <form id="loginForm" class="form">
+        <div>
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="name@example.com" autocomplete="username" required>
+        </div>
+        <div>
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" required>
+        </div>
+        <button class="btn" type="submit">Войти</button>
+        <div id="loginMessage" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

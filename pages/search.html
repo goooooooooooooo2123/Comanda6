@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Поиск по сайту</h1>
+  <p>Поиск работает по постам, объявлениям рынка, основным разделам сайта и загруженным фотографиям.</p>
+</section>
+<section class="container">
+  <div class="content-block">
+    <form id="siteSearchForm" class="search-form">
+      <input id="siteSearchQuery" type="search" placeholder="Например: мёд, гранты, картофель, почва, техника" required>
+      <button class="btn" type="submit">Искать</button>
+    </form>
+  </div>
+
+  <div class="content-block">
+    <h2>Загрузить фото в поиск</h2>
+    <p>Фото сохранится в SQLite как запись, а сам файл попадёт в папку <b>uploads/search</b>. После этого его можно будет найти через общий поиск.</p>
+    <form id="searchPhotoForm" class="form">
+      <div>
+        <label for="searchPhotoTitle">Название фото</label>
+        <input id="searchPhotoTitle" name="title" type="text" placeholder="Например: трактор, урожай картофеля, семена" required>
+      </div>
+      <div>
+        <label for="searchPhotoDescription">Описание</label>
+        <textarea id="searchPhotoDescription" name="description" placeholder="Коротко опишите, что изображено на фото"></textarea>
+      </div>
+      <div>
+        <label for="searchPhotoTags">Ключевые слова</label>
+        <input id="searchPhotoTags" name="tags" type="text" placeholder="Например: техника, поле, картофель, теплица">
+      </div>
+      <div>
+        <label for="searchPhotoFile">Фото</label>
+        <input id="searchPhotoFile" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required>
+        <small>Поддерживаются JPG, PNG, WEBP, GIF. Максимум 5 МБ.</small>
+      </div>
+      <button class="btn" type="submit">Загрузить фото</button>
+      <div id="searchPhotoMessage" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="content-block">
+    <h2>Результаты</h2>
+    <div id="siteSearchResults" class="search-results"></div>
+  </div>
+
+  <div class="content-block">
+    <h2>Загруженные фото</h2>
+    <div id="searchPhotoList" class="grid two"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

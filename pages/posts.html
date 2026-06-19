@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Посты — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Посты фермеров</h1>
+  <p>Здесь можно выкладывать новости, заметки, вопросы и фото. Текст сохраняется в SQLite, фотографии — в папку <b>uploads/posts</b>. Администратор может удалить любой пост, обычный пользователь — только свой пост.</p>
+</section>
+
+<section class="container">
+  <div class="content-block">
+    <h2>Создать пост</h2>
+    <form id="postForm" class="form">
+      <div>
+        <label for="authorName">Автор</label>
+        <input id="authorName" name="authorName" type="text" placeholder="Имя или название хозяйства">
+      </div>
+      <div>
+        <label for="authorEmail">Email автора</label>
+        <input id="authorEmail" name="authorEmail" type="email" placeholder="name@example.com">
+      </div>
+      <div>
+        <label for="postTitle">Заголовок</label>
+        <input id="postTitle" name="title" type="text" placeholder="Например: продаю мёд нового сезона" required>
+      </div>
+      <div>
+        <label for="postCategory">Категория</label>
+        <select id="postCategory" name="category">
+          <option value="">Без категории</option>
+          <option>Новости хозяйства</option>
+          <option>Вопрос</option>
+          <option>Продажа</option>
+          <option>Покупка</option>
+          <option>Опыт и советы</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div>
+        <label for="postContent">Текст поста</label>
+        <textarea id="postContent" name="content" placeholder="Напишите текст публикации" required></textarea>
+      </div>
+      <div>
+        <label for="postImage">Фото</label>
+        <input id="postImage" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        <small>Поддерживаются JPG, PNG, WEBP, GIF. Максимум 5 МБ.</small>
+      </div>
+      <button class="btn" type="submit">Опубликовать пост</button>
+      <div id="postMessage" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="content-block">
+    <h2>Поиск по постам</h2>
+    <form id="postSearchForm" class="search-form">
+      <input id="postSearch" type="search" placeholder="Искать по заголовку, тексту, категории или автору">
+      <button class="btn" type="submit">Найти</button>
+    </form>
+  </div>
+
+  <div class="content-block">
+    <h2>Лента постов</h2>
+    <div id="postList" class="grid two"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

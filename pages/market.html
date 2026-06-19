@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рынок продукции — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Рынок продукции</h1>
+  <p>Объявления сохраняются в таблицу <b>market_items</b> базы SQLite и сразу отображаются на странице.</p>
+</section>
+<section class="container">
+  <img class="page-image" src="фермерский рынок.jpg" alt="Фермерский рынок">
+
+  <div class="content-block">
+    <h2>Добавить объявление</h2>
+    <form id="marketForm" class="form">
+      <div>
+        <label for="marketTitle">Название товара</label>
+        <input id="marketTitle" name="title" type="text" placeholder="Например: картофель, молоко, мёд" required>
+      </div>
+      <div>
+        <label for="marketCategory">Категория</label>
+        <select id="marketCategory" name="category" required>
+          <option value="">Выберите категорию</option>
+          <option>Овощи и фрукты</option>
+          <option>Молоко и мясо</option>
+          <option>Зерно и корма</option>
+          <option>Мёд</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div>
+        <label for="marketPrice">Цена, ₽</label>
+        <input id="marketPrice" name="price" type="number" min="0" step="0.01" placeholder="Например: 120">
+      </div>
+      <div>
+        <label for="marketVolume">Объём</label>
+        <input id="marketVolume" name="volume" type="text" placeholder="Например: 500 кг">
+      </div>
+      <div>
+        <label for="marketRegion">Регион</label>
+        <input id="marketRegion" name="region" type="text" placeholder="Например: Татарстан">
+      </div>
+      <div>
+        <label for="marketContact">Контакт</label>
+        <input id="marketContact" name="contact" type="text" placeholder="Телефон или email">
+      </div>
+      <div>
+        <label for="marketDescription">Описание</label>
+        <textarea id="marketDescription" name="description" placeholder="Краткое описание товара"></textarea>
+      </div>
+      <button class="btn" type="submit">Сохранить объявление</button>
+      <div id="marketMessage" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <div class="content-block">
+    <h2>Объявления из базы</h2>
+    <div id="marketList" class="grid two"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

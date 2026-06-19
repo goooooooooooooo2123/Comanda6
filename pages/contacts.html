@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Контакты</h1>
+  <p>Форма обратной связи теперь сохраняет сообщения в таблицу <b>contact_messages</b> базы SQLite.</p>
+</section>
+<section class="container">
+  <div class="grid two">
+    <article class="card">
+      <h3>Служба поддержки</h3>
+      <p>Email: support@example.local</p>
+      <p>Телефон: +7 000 000-00-00</p>
+      <p>График: будни, 09:00–18:00</p>
+    </article>
+    <article class="card">
+      <h3>Что писать в обращении</h3>
+      <ul>
+        <li>Регион и тип хозяйства.</li>
+        <li>Кратко опишите проблему.</li>
+        <li>Укажите срочность и удобный способ связи.</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="content-block">
+    <h2>Форма обратной связи</h2>
+    <form id="contactForm" class="form">
+      <div>
+        <label for="contactName">Имя</label>
+        <input id="contactName" name="name" type="text" placeholder="Ваше имя" required>
+      </div>
+      <div>
+        <label for="contactEmail">Email</label>
+        <input id="contactEmail" name="email" type="email" placeholder="name@example.com">
+      </div>
+      <div>
+        <label for="contactText">Сообщение</label>
+        <textarea id="contactText" name="message" placeholder="Текст обращения" required></textarea>
+      </div>
+      <button class="btn" type="submit">Отправить в базу</button>
+      <div id="contactMessage" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>

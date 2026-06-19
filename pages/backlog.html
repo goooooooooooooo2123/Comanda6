@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бэклог — Go Farmer</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="logo" href="../index.html"><span>Go Farmer</span></a>
+    <nav class="nav" aria-label="Основная навигация"></nav>
+  </div>
+</header>
+<main>
+<section class="container page-title">
+  <h1>Технический бэклог</h1>
+  <p>Задачи берутся не из статической разметки, а из таблицы <b>backlog_items</b> базы SQLite.</p>
+</section>
+<section class="container">
+  <div class="content-block">
+    <div class="table-wrap">
+      <table class="backlog">
+        <thead><tr><th>ID</th><th>Задача</th><th>Описание</th><th>Статус</th></tr></thead>
+        <tbody id="backlogTable"><tr><td colspan="4">Загрузка из базы...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span data-year></span> Go Farmer</span>
+  </div>
+</footer>
+<script src="../app.js"></script>
+</body>
+</html>
